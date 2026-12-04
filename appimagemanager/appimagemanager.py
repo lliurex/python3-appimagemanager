@@ -123,7 +123,9 @@ class appmanager():
 				f.writelines(newContent)
 	#def _updateDesktopExec
 
-	def installApp(self,app,usr=None):
+	def installApp(self,app,name="",usr=None):
+		if name=="":
+			name=os.path.basename(app)
 		if app.startswith("http"):
 			app=self._getRemoteApp(app)
 		retval=False
@@ -135,7 +137,15 @@ class appmanager():
 				except:
 					err=True
 			destDir=self.usrPath
-		destDir=os.path.join(destDir,os.path.basename(app))
+		else:
+			if not os.path.exists(self.sysPath):
+				try:
+					os.makedirs(self.sysPath)
+				except:
+					err=True
+		destDir=os.path.join(destDir,name)
+		print("D: {}".format(destDir))
+		print("A: {}".format(app))
 		if os.path.isfile(app):
 			try:
 				shutil.copyfile(app,destDir)
