@@ -69,7 +69,7 @@ class appmanager():
 	
 	def getAppData(self,app):
 		data={'name':'','desc':'','exe':'','icon':'appimage-manager'}
-		oldDir=os.environ['PWD']
+		oldDir=os.getcwd()
 	#	try:
 	#		shutil.rmtree("/tmp","squashfs-root")
 	#	except Exception as e:
