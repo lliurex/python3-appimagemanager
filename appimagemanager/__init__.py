@@ -1,0 +1,1 @@
+from appimagemanager.appimagemanager import appmanager
