@@ -92,7 +92,7 @@ class appmanager():
 						if line.startswith("Comment="):
 							data['desc']=line.split("=")[-1].strip()
 			except Exception as e:
-				print("getAppData: {}".format.format(e)))
+				print("getAppData: {}".format.format(e))
 		if data['icon']!="appimage-manager":
 			imgFormats=["svg","png"]
 			for imgFormat in imgFormats:
